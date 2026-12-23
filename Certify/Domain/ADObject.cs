@@ -4,10 +4,13 @@ namespace Certify.Domain
 {
     public class ADObject
     {
-        public ActiveDirectorySecurity? SecurityDescriptor { get; set; }
-        public ADObject(ActiveDirectorySecurity? securityDescriptor)
+        public string DistinguishedName { get; set; }
+        public ActiveDirectorySecurity SecurityDescriptor { get; set; }
+
+        public ADObject(string dn, ActiveDirectorySecurity security_descriptor)
         {
-            SecurityDescriptor = securityDescriptor;    
+            DistinguishedName = dn;
+            SecurityDescriptor = security_descriptor;
         }
     }
 }
